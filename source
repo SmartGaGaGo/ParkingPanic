@@ -1,0 +1,26 @@
+local Players = game:GetService("Players")
+
+while game.Players.LocalPlayer.CompletedLevels.Value < 61 do
+    local nv = math.min(game.Players.LocalPlayer.CompletedLevels.Value + 1, 61)
+    game.ReplicatedStorage:WaitForChild("CompleteLevel"):FireServer(nv)
+    task.wait()
+end
+
+warn("chikadun")
+
+for x, y in ipairs(Players:GetPlayers()) do
+    local cl = y:FindFirstChild("CompletedLevels")
+
+    if cl and cl:IsA("IntValue") then
+        print(y.DisplayName .. ":", cl.Value)
+    else
+        warn(y.DisplayName .. " is not real")
+    end
+end
+
+warn("rejoin to see result")
+warn("rejoin to see result")
+warn("rejoin to see result")
+warn("again, rejoin to see result")
+
+StarterGui:SetCore("DevConsoleVisible", true)
